@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy-deep: #061526;
+  --color-navy-base: #0A2240;
+  --color-navy-card: #0E2B50;
+  --color-navy-elevated: #133969;
+  --color-navy-accent: #1D5AA6;
+  --color-surface-white: #FFFFFF;
+  --color-surface-ice: #F6F9FC;
+  --color-surface-line: #D4E0EE;
+  --color-cad-cyan: #00A8E8;
+  --color-cad-sky: #38BDF8;
+  --color-cad-amber: #F59E0B;
+
+  --font-brand: "Times New Roman", Times, Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Architectural Blueprint Background Grid */
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(10, 34, 64, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 34, 64, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Civil Engineering 2D Animations */
+@keyframes transitSweep {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(324px); }
+}
+
+@keyframes waterGlide {
+  0% { stroke-dashoffset: 28; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes roadDashFlow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes solarRayPulse {
+  0%, 100% { stroke-dashoffset: 18; opacity: 0.45; }
+  50% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes loadVectorBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(3px); }
+}
+
+@keyframes surveyLaserScan {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+@keyframes archDraw {
+  0% { stroke-dashoffset: 220; }
+  35%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes beamDeflect {
+  0%, 100% { transform: scaleY(0.82); }
+  50% { transform: scaleY(1.15); }
+}
+
+@keyframes vehicleTraverse {
+  0% { transform: translateX(-20px); }
+  100% { transform: translateX(360px); }
+}
+
+@keyframes cadDraftSweep {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(340px); }
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.anim-transit-sweep { animation: transitSweep 9s ease-in-out infinite; }
+.anim-water-glide { animation: waterGlide 1.6s linear infinite; }
+.anim-road-dash { animation: roadDashFlow 1.5s linear infinite; }
+.anim-solar-ray { stroke-dasharray: 6 4; animation: solarRayPulse 2.3s ease-in-out infinite; }
+.anim-load-bob { animation: loadVectorBob 2.1s ease-in-out infinite; }
+.anim-survey-laser { transform-origin: 48px 97px; animation: surveyLaserScan 4.2s ease-in-out infinite; }
+.anim-arch-draw { stroke-dasharray: 220; animation: archDraw 6s ease-out infinite; }
+.anim-beam-deflect { transform-origin: 220px 104px; animation: beamDeflect 2.6s ease-in-out infinite; }
+.anim-vehicle-move { animation: vehicleTraverse 7s linear infinite; }
+.anim-cad-sweep { animation: cadDraftSweep 6.5s ease-in-out infinite; }
+.anim-subtle-float { animation: subtleFloat 4.8s ease-in-out infinite; }
+
+.motion-paused .anim-transit-sweep,
+.motion-paused .anim-water-glide,
+.motion-paused .anim-road-dash,
+.motion-paused .anim-solar-ray,
+.motion-paused .anim-load-bob,
+.motion-paused .anim-survey-laser,
+.motion-paused .anim-arch-draw,
+.motion-paused .anim-beam-deflect,
+.motion-paused .anim-vehicle-move,
+.motion-paused .anim-cad-sweep,
+.motion-paused .anim-subtle-float {
+  animation-play-state: paused !important;
+}
+
+.pano-zone {
+  transition: opacity 0.25s ease;
+}
+.pano-dimmed {
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-transit-sweep, .anim-water-glide, .anim-road-dash,
+  .anim-solar-ray, .anim-load-bob, .anim-survey-laser,
+  .anim-arch-draw, .anim-beam-deflect, .anim-vehicle-move,
+  .anim-cad-sweep, .anim-subtle-float {
+    animation: none !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
