@@ -27,7 +27,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${ibmPlexMono.variable} scroll-smooth`}>
-      <body className="bg-navy-deep text-slate-900 font-sans antialiased selection:bg-cad-cyan selection:text-navy-deep">
+      <body
+        suppressHydrationWarning
+        className="bg-navy-deep text-slate-900 font-sans antialiased selection:bg-cad-cyan selection:text-navy-deep"
+      >
         {children}
       </body>
     </html>
